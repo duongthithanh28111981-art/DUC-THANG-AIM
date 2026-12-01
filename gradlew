@@ -1,2 +1,2 @@
 #!/bin/sh
-exec gradle "$@"
+exec java -jar gradle/wrapper/gradle-wrapper.jar "$@"
