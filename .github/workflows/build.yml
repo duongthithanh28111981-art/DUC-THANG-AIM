@@ -1,8 +1,7 @@
-name: Build Debug APK
+name: Build APK
 
 on:
   workflow_dispatch:
-
   push:
     branches:
       - main
@@ -10,6 +9,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
 
     steps:
       - name: Checkout
@@ -26,8 +29,10 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Check Android SDK
+        run: |
+          echo "Checking Android SDK"
+          ls "$ANDROID_HOME"
 
       - name: Build Debug APK
         run: gradle assembleDebug --stacktrace
@@ -35,5 +40,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: app-debug
+          name: DUC-THANG-SHOP-APK
           path: app/build/outputs/apk/debug/app-debug.apk
